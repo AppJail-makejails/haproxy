@@ -27,7 +27,7 @@ This image is being shipped with a trivial [sample configuration](haproxy.cfg) a
 ### Create a `Containerfile`
 
 ```dockerfile
-FROM ghcr.io/appjail-makejails/haproxy:15.1-33
+FROM ghcr.io/appjail-makejails/haproxy:15.2-33
 COPY haproxy.cfg /usr/local/etc/haproxy/haproxy.cfg
 ```
 
@@ -91,7 +91,7 @@ $ appjail oci run -Pd \
     -o virtualnet=":<random> default" \
     -o nat \
     -o fstab="/path/to/etc/haproxy /usr/local/etc/haproxy <pseudofs>" \
-    ghcr.io/appjail-makejails/haproxy:15.1-33-api my-running-haproxy
+    ghcr.io/appjail-makejails/haproxy:15.2-33-api my-running-haproxy
 ```
 
 Unlike "standard" HAProxy images, the volume must be mounted in read-write mode (which is the default), since Data Plane API needs to write to all of those files.
@@ -119,89 +119,89 @@ More information and examples in the [official documentation](https://www.haprox
 ```yaml
 build:
   variants:
-    - tag: 15.1-26
+    - tag: 15.2-26
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "26"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-28
+    - tag: 15.2-28
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "28"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-30
+    - tag: 15.2-30
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "30"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-32
+    - tag: 15.2-32
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "32"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-33
+    - tag: 15.2-33
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "33"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-devel
+    - tag: 15.2-devel
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "-devel"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-26-api
+    - tag: 15.2-26-api
       containerfile: Containerfile.api
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "26"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-28-api
+    - tag: 15.2-28-api
       containerfile: Containerfile.api
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "28"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-30-api
+    - tag: 15.2-30-api
       containerfile: Containerfile.api
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "30"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-32-api
+    - tag: 15.2-32-api
       containerfile: Containerfile.api
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "32"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-33-api
+    - tag: 15.2-33-api
       containerfile: Containerfile.api
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "33"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-devel-api
+    - tag: 15.2-devel-api
       containerfile: Containerfile.api
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         HAPROXYVER: "-devel"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
